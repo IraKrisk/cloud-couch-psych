@@ -1,0 +1,35 @@
+# Rules for the web server that hosts the built site.
+RewriteEngine On
+
+# Sends /index.html on to / and /en/index.html on to /en/.
+RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html[\s?]
+RewriteRule ^ /%1 [R=301,L]
+
+# Sends /about.html on to /about.
+RewriteCond %{THE_REQUEST} \s/+(.+)\.html[\s?]
+RewriteRule ^ /%1 [R=301,L]
+
+# Sends /about/ on to /about.
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+# Sends a visitor whose saved language is English or Croatian on from a Swedish page to that page in their language.
+# The cookie's name is also in src/scripts/language-switch.ts, the two languages in astro.config.mjs.
+RewriteCond %{REQUEST_URI} !^/(en|hr)(/|$)
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f [OR]
+RewriteCond $1 ^$
+RewriteCond %{HTTP_COOKIE} (?:^|;\s*)language=(en|hr)(?:;|$)
+RewriteRule ^(.*)$ /%1/$1 [R=302,L]
+
+# Shows about.html at /about.
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.+)$ $1.html [L]
+
+# Tells a browser not to reuse its stored copy of a page for a visitor whose saved language has changed.
+<IfModule mod_headers.c>
+  <FilesMatch "\.html$">
+    Header append Vary Cookie
+  </FilesMatch>
+</IfModule>

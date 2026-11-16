@@ -1,0 +1,1 @@
+function e(e){let t=e.getAttribute(`aria-controls`),n=t===null?null:document.getElementById(t);if(!n)throw Error(`The page has no answer with the id "${t}".`);let r=e.getAttribute(`aria-expanded`)!==`true`;e.setAttribute(`aria-expanded`,String(r)),n.toggleAttribute(`data-open`,r)}for(let t of document.querySelectorAll(`button[data-question]`))t.addEventListener(`click`,()=>e(t));

@@ -1,0 +1,1 @@
+function e(e){document.cookie=`language=${e}; path=/; max-age=31536000; samesite=lax`}for(let t of document.querySelectorAll(`a[data-language-link]`)){let n=t.dataset.languageLink;if(!n)throw Error(`A language button has no language in its data-language-link attribute.`);t.addEventListener(`click`,()=>e(n))}
