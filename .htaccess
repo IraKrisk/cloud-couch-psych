@@ -15,7 +15,7 @@ RewriteCond %{DOCUMENT_ROOT}/$1.html -f
 RewriteRule ^(.+)/$ /$1 [R=301,L]
 
 # Sends a visitor whose saved language is English or Croatian on from a Swedish page to that page in their language.
-# The cookie's name is also in src/scripts/language-switch.ts, the two languages in astro.config.mjs.
+# The cookie's name is also in src/data/cookie-items.ts, the two languages in astro.config.mjs.
 RewriteCond %{REQUEST_URI} !^/(en|hr)(/|$)
 RewriteCond %{DOCUMENT_ROOT}/$1.html -f [OR]
 RewriteCond $1 ^$
