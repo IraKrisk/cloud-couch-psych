@@ -1,0 +1,1 @@
+function e(e){let t=document.querySelector(e);if(!t)throw Error(`The page has no element that matches "${e}".`);return t}export{e as t};
